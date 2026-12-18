@@ -299,6 +299,9 @@ export class CronExpression {
    */
   take(limit: number): CronDate[] {
     const items: CronDate[] = [];
+    if (limit > 100000) {
+      return [];
+    }
     if (limit >= 0) {
       for (let i = 0; i < limit; i++) {
         try {
