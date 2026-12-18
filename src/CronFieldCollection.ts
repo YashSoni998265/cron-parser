@@ -165,7 +165,7 @@ export class CronFieldCollection {
     // month fits in at least one of them.
     if (!dayOfMonth.hasLastChar && dayOfWeek.isWildcard) {
       const longestMonth = Math.max(...month.values.map((value) => CronMonth.daysInMonth[value - 1]));
-      if (!(parseInt(dayOfMonth.values[0] as string, 10) <= longestMonth)) {
+      if (!(Number.parseInt(dayOfMonth.values[0] as string, 10) <= longestMonth)) {
         throw new Error('Invalid explicit day of month definition');
       }
     }
