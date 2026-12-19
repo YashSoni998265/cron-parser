@@ -216,7 +216,7 @@ export class CronExpression {
     }
 
     const day = currentDate.getDay();
-    return expressions.some((expression) => day === parseInt(expression.toString().charAt(0), 10) % 7);
+    return expressions.some((expression) => day === Number.parseInt(expression.toString().charAt(0), 10) % 7);
   }
 
   /**
