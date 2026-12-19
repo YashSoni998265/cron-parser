@@ -92,7 +92,7 @@ export abstract class CronField {
    * @throws {TypeError} if the constructor is called directly
    * @throws {Error} if validation fails
    */
-  protected constructor(values: (number | string)[], options: CronFieldOptions = { rawValue: '' }) {
+  protected constructor(values: (number | string)[], options?: CronFieldOptions) {
     if (!Array.isArray(values)) {
       throw new Error(`${this.constructor.name} Validation error, values is not an array`);
     }
@@ -103,7 +103,7 @@ export abstract class CronField {
     /* istanbul ignore next */
     this.options = {
       ...options,
-      rawValue: options.rawValue ?? '',
+      rawValue: options?.rawValue ?? '',
     };
     this.#values = [...values].sort(CronField.sorter);
     this.#wildcard = this.options.wildcard !== undefined ? this.options.wildcard : this.#isWildcardValue();
