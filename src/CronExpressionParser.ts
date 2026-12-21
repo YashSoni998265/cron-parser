@@ -516,7 +516,7 @@ export class CronExpressionParser {
    * @throws {Error} Throws an error if the range is invalid.
    */
   static #validateRange(min: number, max: number, constraints: CronConstraints): void {
-    const isValid = !isNaN(min) && !isNaN(max) && min >= constraints.min && max <= constraints.max;
+    const isValid = min >= constraints.min && max <= constraints.max;
     if (!isValid) {
       throw new Error(`Constraint error, got range ${min}-${max} expected range ${constraints.min}-${constraints.max}`);
     }
